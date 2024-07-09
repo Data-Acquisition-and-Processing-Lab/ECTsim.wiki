@@ -1,5 +1,3 @@
-# qtDecom
-
 Function to create quadtree structure
 
 **usage:** qt = qtDecom(QT, A, param, pixMin, pixMax)
