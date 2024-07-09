@@ -1,7 +1,8 @@
 # drawElectricField 
+
 Draws a selected component or module of electric field.
 
-**usage:**   [] = drawElectricField(model,mode,part,comp,electrode,(method));
+**usage:**   [] = drawElectricField(model, mode, part, comp, electrode, (method));
 
 * _model_   - numerical model 
 * _mode_  -  'px', 'mm'
@@ -11,14 +12,27 @@ Draws a selected component or module of electric field.
 * _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
 
 # drawPotential 
-Draws potential maps for selected excitations;.
 
-**usage:**   [] = drawPotential(model,mode,part,electrode,(method));
+Draws potential maps for selected excitations.
+
+**usage:**   [] = drawPotential(model, mode, part, electrode, (method));
 
 * _model_   - numerical model 
 * _mode_  -  'px', 'mm'
 * _part_  - 'real', 'imag'
 * _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
+* _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
+
+# drawSensitivityMap 
+
+Draws sensitivity maps for given electrodes.
+
+**usage:**   [] = drawSensitivityMap(model, mode, part, draw, (method));
+
+* _model_   - numerical model 
+* _mode_  -  'px', 'mm'
+* _part_  - 'real', 'imag'
+* _draw_    -  application electrode number (combinations with this electrode are selected) or [e1 e2] pair of electrodes - [2 13]
 * _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
 
 # MPR
