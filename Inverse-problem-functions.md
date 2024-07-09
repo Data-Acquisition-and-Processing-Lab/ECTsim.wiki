@@ -30,6 +30,15 @@ Interpolates model to a coarser mesh used in inverse problem. Decimation. Sensit
 * _mesh_ - inverse problem mesh
 * _model_ - structure with a numerical model description
 
+# findIndexInvp
+
+FindIndexInvp finds indices in a coarse mesh of inverse problem.
+
+**usage:** [Index] = findIndexInvp(modelInvp, element_name);
+
+* _modelInvp_ - structure with a numerical model description 
+* _element_name_ - a name of the element 
+
 # Landweber
 
 Performs Landweber algorithm.
