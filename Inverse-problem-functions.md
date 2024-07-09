@@ -7,6 +7,14 @@ Function to remove specified fields from structures to reduce their memory usage
 * _model_ - cell array containing model names as strings (e.g., {'model1', 'model2'})
 * _nestedFieldsToRemove_ - cell array containing nested field names to be removed (e.g., {'qt.vt', 'dd'})
 
+# downscaleModel 
+Interpolates model to a coarser mesh used in inverse problem. Decimation. Sensitivity for complex permittivity distribution in the model. Complex permittivity distribution in object.
+
+**usage:** [model] = downscaleModel(mesh, model);
+
+* _mesh_ - inverse problem mesh
+* _model_ - structure with a numerical model description
+
 # LBP
 
 Performs Linear Back-Projection algorithm.
