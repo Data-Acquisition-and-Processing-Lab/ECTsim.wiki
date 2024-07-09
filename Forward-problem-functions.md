@@ -157,6 +157,15 @@ Function extracts names of elements and symbols of operations out of a formula a
 * _components_ - components in formula name
 * _operations_ - operation in formula character
 
+# sensorElectrodePairs 
+
+sets number of electrode numbers in the electrode pairs
+sets vector of excitation voltages on excitation and receiving electrodes
+
+**usage:** [model] = sensorElectrodePairs(model);
+
+_model_    - structure with model description (function requires some sensor field to be set befor running: sensor.measurements_all)
+
 # setElectrodes
 
 finds elements with the excitation potential and enumerates electrodes;
