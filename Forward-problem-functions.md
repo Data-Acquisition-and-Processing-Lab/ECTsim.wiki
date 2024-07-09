@@ -19,6 +19,25 @@ Adds noise to measurements.
 * _model_ - structure with a numerical model description
 * _SNRdb_ - signal to noise ratio of measurement
 
+# boundaryVoltageVector
+* finds points with boundary conditions;
+* finds points with unknown potential;
+* sets the voltage on electrodes and screen (Dirichlet); generates a linear vector (1D) 
+  of voltage distribution for given electrode number;
+  the matrix B is built using the collumn vectors of boundary voltage;
+  IMPORTANT: the voltage can be reduced slowly at the tips of the electrodes
+  to avoid singular points on the sharp edges using the smotting
+  coefficient;
+* write result to the model struct
+
+*usage:* [model] = boundaryVoltageVector(model, varargin);
+
+* _model_ - structure with a numerical model description
+
+If _varargin_: 
+
+* _scoeff_ - optional value in the range (0; 0.5> which controls the smoothness
+
 # combineElements
 
 Function performs an operation (addition, or, substraction ) of two region
