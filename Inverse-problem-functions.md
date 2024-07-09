@@ -42,6 +42,18 @@ Performs Moore–Penrose pseudoinverse.
 _invp_ - structure with inverse model description
 _tol_ - a damping parameter value
 
+# semiLM
+
+Performs semilinear Levenberg Marquardt algorithm.
+
+**usage:** [invp] = semiLM(invp,maxiter,alpha,lambda,maxUpdate);
+
+* _invp_ - structure with inverse model description
+* _maxiter_ - a max number of iteration
+* _alpha_ - a relaxation factor values
+* _lambda_ - a damping parameter value
+* _maxUpdate_ - a max number of sensitivity matrix update
+
 # withoutRepetition 
 
 Function converts sensitivity matrices for the minimum, maximum and object from 'all measurements' to 'without repetitions';
