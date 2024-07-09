@@ -94,3 +94,63 @@ getElementMap generates a pixel map of elements in the model. Pixel values is eq
 * _model_ - structure with a numerical model description
 * _epsilon_map_ - 2D matrix with epsilon values in the described model
 * _sigma_map_ - 2D matrix with sigma values in the described model
+
+# meshing
+
+Function meshing creates and manages quadtree of image
+
+**usage:** [model] = meshing(model, pixMin, pixMax);
+
+* _model_ - structure with a numerical model description
+* _pixMin_ - min pixel size in a mesh
+* _pixMax_ - max pixel size in a mesh
+
+# qtComp
+
+qtComp function recreates full mat from quadtree sparse with new chosen values.
+
+**usage:** [fullMat] = qtComp(model,varargin);
+
+_fullMat_ - full matrix (uniform) with values
+_QT_ - structure with a numerical model description necessary to create a quadtree
+_varargin_ - nonuniform mesh to be presented in uniform mesh
+
+# qtDecom
+
+Function to create quadtree structure
+
+**usage:** qt = qtDecom(QT, A, param, pixMin, pixMax);
+
+* _QT_ - structure with a numerical model description necessary to create a quadtree
+* _A_ - a map used for formation a uniform mesh
+* _param_ - measure of non-uniformity, unused now
+* _pixMin_ - min pixel size in a mesh
+* _pixMax_ - max pixel size in a mesh
+* _qt_ - quadtree structure with a numerical model description
+
+# readFormula
+
+Function extracts names of elements and symbols of operations out of a formula at the input
+
+**usage:** [components,operations] = readFormula(formula);
+
+* _formula_ - algebraic expression e.g. from newComplexElement
+* _components_ - components in formula name
+* _operations_ - operation in formula character
+
+# setElectrodes
+
+finds elements with the excitation potential and enumerates electrodes;
+
+**usage:** [model] = setElectrodes(model);
+
+* _model_ - structure with a numerical model description
+
+# upscaleModel
+
+upscaleModel interpolates permittivity map to finer qt mesh; This function requires expanding of FOV data (extrapolating at FOV's edges). 
+
+**usage:** [model] = upscaleModel(eps_map, model);
+
+* _eps_map_ - inverse problem mesh
+* _model_ - structure with a numerical model description
