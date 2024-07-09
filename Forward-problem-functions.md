@@ -111,6 +111,15 @@ FindIndex finds indices in a coarse mesh.
 * _model_ - structure with a numerical model description 
 * _element_name_  - a name of the element 
 
+# findIndexFwdp
+
+Finds indices in a quadtree mesh.
+
+**usage:** [index] = findIndexFwdp(model, element_name);
+
+* _model_  - structure with a numerical model description 
+* _element_name_  - a name of the element 
+
 # findNeighbors
 
 Finds pixels (4 neighbors in 2D and 6 in 3D) near a pixel with a given index
