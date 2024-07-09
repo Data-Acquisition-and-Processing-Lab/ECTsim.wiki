@@ -11,6 +11,16 @@ Draws a selected component or module of electric field.
 * _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
 * _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
 
+# drawPatternImage 
+
+Draws pattern image with distribution of objects in the model.
+
+**usage:**   [] = drawPatternImage(model, mode, (method));
+
+* _model_   - numerical model 
+* _mode_  -  'px', 'mm'
+* _(method)_ - for 3D it is optional to choose method of presentation - 'surf', 'mpr' or 'slice';
+
 # drawPotential 
 
 Draws potential maps for selected excitations.
