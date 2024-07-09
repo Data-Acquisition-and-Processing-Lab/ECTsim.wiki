@@ -66,3 +66,31 @@ If no element of that name exists the function returns 0.
 * _cellArray_  - model.elements or model.Sensor
 * _n_          - an elements index
 
+# findNeighbors
+
+Finds pixels (4 neighbors in 2D and 6 in 3D) near a pixel with a given index
+
+**usage:** [QT] = findNeighbors(QT,index);
+
+* _QT_ - quadtree structure with a numerical model description
+* _index_ - a pixel's index for which the neighbors are searched
+
+# fineMesh
+
+Modifies a pattern image used by the meshing algorithm. Generation of a pattern in a given geometrical element makes a finer mesh in this area. A chessboard pattern is genereted in the selected element of the space.
+
+**usage:** model = fineMesh(model,element,elementSize,draw);
+
+* _model_ - structure with a numerical model description
+* _element_ - a name of the element
+* _elementSize_ - determines the mesh size
+
+# getElementMap
+
+getElementMap generates a pixel map of elements in the model. Pixel values is equal to the unique number of the element.
+
+**usage:** [epsilon_map, sigma_map] = getElementMap(model);
+
+* _model_ - structure with a numerical model description
+* _epsilon_map_ - 2D matrix with epsilon values in the described model
+* _sigma_map_ - 2D matrix with sigma values in the described model
