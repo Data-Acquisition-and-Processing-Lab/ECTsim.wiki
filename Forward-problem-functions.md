@@ -159,6 +159,26 @@ Function meshing creates and manages quadtree of image
 * _pixMin_ - min pixel size in a mesh
 * _pixMax_ - max pixel size in a mesh
 
+# newSimpleElement
+
+Function newSimpleElement creates a new solid geometry element. The element is added to the 'Elements' cell array in the Numerical model. Checks whether the name has been used before and chooses the approperiate function for calculating the geometry.
+
+**usage:**  [model] = newSimpleElement(model, shape, name, coord, angle, dimensions, (bounding_angle1, bounding_angle2, ring_width));
+
+**example:** [model] = newSimpleElement(model, 'cylinder', 'test_element1', [0, 0, 0], [0, 45, 15], [50, 50, 50], 0, 270, 25);
+
+* _model_ - structure with a numerical model description
+* _shape_ - shape string, choice of: 'ellipse', 'rectangle', 'ellipsoid', 'cuboid' and 'cylinder'
+* _name_  - a name of an element to be created
+* _coord_ - coordinates of the centre of the shape. Dimension has to be equal to the dimension of the model
+* _angle_ - rotation of the created element
+* _dimensions_ - dimentions of the object in x, y and for 3d objects z axis
+
+If varargin:
+* _bounding_angle1_   - if ellipse segment, start angle; default 0
+* _bounding_angle2_   - if ellipse segment, end angle; default 360
+* _ring_width_        - if ring, width of the created ring. Default is 0 and creates a solid interior
+
 # qtComp
 
 qtComp function recreates full mat from quadtree sparse with new chosen values.
