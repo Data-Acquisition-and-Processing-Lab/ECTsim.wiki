@@ -20,6 +20,7 @@ Adds noise to measurements.
 * _SNRdb_ - signal to noise ratio of measurement
 
 # boundaryVoltageVector
+
 * finds points with boundary conditions;
 * finds points with unknown potential;
 * sets the voltage on electrodes and screen (Dirichlet); generates a linear vector (1D) 
@@ -84,6 +85,15 @@ If no element of that name exists the function returns 0.
 * _name_       - a name of the element 
 * _cellArray_  - model.elements or model.Sensor
 * _n_          - an elements index
+
+# findIndex
+
+FindIndex finds indices in a coarse mesh.
+
+**usage:** Index = findIndexInvp(model, element_name);
+
+* _model_ - structure with a numerical model description 
+* _element_name_  - a name of the element 
 
 # findNeighbors
 
