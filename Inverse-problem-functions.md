@@ -31,3 +31,14 @@ Performs Moore–Penrose pseudoinverse.
 
 _invp_ - structure with inverse model description
 _tol_ - a damping parameter value
+
+# withoutRepetition 
+
+Function converts sensitivity matrices for the minimum, maximum and object from 'all measurements' to 'without repetitions';
+number of rows is reduced by half in the sensitivity matrix;
+
+**usage:** [model] = WithoutRepetition(model, modelList);
+
+* _model_ - vector with application electrode numbers
+* _modelList_  - list of matrices to convert; example matrices {min, max, pha}
+
