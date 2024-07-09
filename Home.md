@@ -1,5 +1,6 @@
+![ECTsim](https://ectsim.ire.pw.edu.pl/images/logo.png)
 
-Work in progress...
+ECTSim MATLAB's Toolbox is designed to model electrical tomography in both two-dimensional and three-dimensional applications. The example files, 'example_2D.m' and 'example_3D.m', illustrate how to prepare a model within our software. They demonstrate simulating the distribution of electromagnetic fields, conducting complex impedance measurements, and performing image reconstructions using sensitivity matrices.
 
 # example 2D
 
