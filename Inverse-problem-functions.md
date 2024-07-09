@@ -15,6 +15,16 @@ Interpolates model to a coarser mesh used in inverse problem. Decimation. Sensit
 * _mesh_ - inverse problem mesh
 * _model_ - structure with a numerical model description
 
+# Landweber
+
+Performs Landweber algorithm.
+
+**usage:** [invp] = Landweber(invp,maxiter,alpha);
+
+* _invp_ - structure with inverse model description
+* _maxiter_ - a max number of iteration
+* _alpha_ - a relaxation factor values
+
 # LBP
 
 Performs Linear Back-Projection algorithm.
