@@ -159,6 +159,16 @@ Function meshing creates and manages quadtree of image
 * _pixMin_ - min pixel size in a mesh
 * _pixMax_ - max pixel size in a mesh
 
+# newComplexElement 
+ 
+Creates a new complex element by combining already existing elements. The element is added to the 'Elements' cell array in the numerical model.
+
+**usage:** [model] = newComplexElement(model, name, formula);
+
+* _model_     - structure with model description
+* _name_    - a name of an element to be created
+* _formula_ - sum, difference or product of two regions - 'el1+el2', 'el1-el2' or 'el1&el2'
+
 # newSimpleElement
 
 Function newSimpleElement creates a new solid geometry element. The element is added to the 'Elements' cell array in the Numerical model. Checks whether the name has been used before and chooses the approperiate function for calculating the geometry.
