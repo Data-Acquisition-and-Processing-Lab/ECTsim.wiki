@@ -6,10 +6,10 @@
 
 **usage:** oneSliceView();
 
-%% plotMeasurement 
+# plotMeasurement 
 Plots mutual measurements of electrodes. Maximally 8 plots.
  
-*usage:* [] = plotMeasurements(mode, part, index, modelList, (nameList));
+**usage:** [] = plotMeasurements(mode, part, index, modelList, (nameList));
 
 * _mode_  - linear, log
 * _part_  - C, G
