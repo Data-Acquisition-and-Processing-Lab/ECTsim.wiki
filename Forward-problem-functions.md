@@ -50,6 +50,20 @@ Function performs an operation (addition, or, substraction ) of two region
 * _operations_ - define as sum, difference or product of two regions
 * _returns_: vector of indices operation on 2 region
 
+# defineMesh 
+
+Distributes points (pixels) over the workspace. It creates two variables - matrices X and Y storing respectively x and y co-ordinates that represent the grid. Values at the input are numbers of points spread along the width and height of the workspace.
+
+# nargin = 3 ->2D
+# nargin = 4 ->3D
+
+**usage:** [model] = defineMesh(model,widthPoints,heightPoints,(depthPoints));
+
+* _model_ - structure with a numerical model description
+* _widthPoints_ -  mesh width
+* _heightPoints_ -  mesh height
+* _depthPoints_ -  mesh depth
+
 # electrodePairs
 
 calculates two indices of electrode numbers for electrode pairs; (application electrode, sensing electrode)
