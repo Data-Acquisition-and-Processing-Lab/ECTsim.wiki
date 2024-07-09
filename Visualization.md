@@ -1,12 +1,23 @@
 # drawElectricField 
 Draws a selected component or module of electric field.
 
-**usage:**    drawElectricField(model,mode,part,comp,electrode,(method));
+**usage:**   [] = drawElectricField(model,mode,part,comp,electrode,(method));
 
 * _model_   - numerical model 
-* _mode_  -  px, mm (for 2D); slice, mpr (for 3D)
-* _part_  - real, imag
-* _comp_    - Ex, Ey, Em (modulus) 
+* _mode_  -  'px', 'mm'
+* _part_  - 'real', 'imag'
+* _comp_    - 'Ex', 'Ey', 'Em' (modulus) 
+* _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
+* _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
+
+# drawPotential 
+Draws potential maps for selected excitations;.
+
+**usage:**   [] = drawPotential(model,mode,part,electrode,(method));
+
+* _model_   - numerical model 
+* _mode_  -  'px', 'mm'
+* _part_  - 'real', 'imag'
 * _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
 * _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
 
