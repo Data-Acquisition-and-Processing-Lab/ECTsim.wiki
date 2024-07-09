@@ -18,7 +18,7 @@ Plots mutual measurements of electrodes. Maximally 8 plots.
 * _nameList_ - list of names for capacitances vectors used in legend - {'min';'max'} if no name list then default names are used model1, model2 ...
 
 # plotNorm 
-Plots mutual measurements  of electrodes.
+Plots norms calculeted during reconstruction
 
 **usage:** [] = plotNorm(parameter, model, name, (part));
 
