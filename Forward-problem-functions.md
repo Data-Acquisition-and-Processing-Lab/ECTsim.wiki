@@ -54,10 +54,12 @@ Function performs an operation (addition, or, substraction ) of two region
 
 Distributes points (pixels) over the workspace. It creates two variables - matrices X and Y storing respectively x and y co-ordinates that represent the grid. Values at the input are numbers of points spread along the width and height of the workspace.
 
-# nargin = 3 ->2D
-# nargin = 4 ->3D
+* nargin = 3 ->2D
+* nargin = 4 ->3D
 
-**usage:** [model] = defineMesh(model,widthPoints,heightPoints,(depthPoints));
+**usage:** [model] = defineMesh(model,varargin);
+
+varargin -> widthPoints,heightPoints,depthPoints
 
 * _model_ - structure with a numerical model description
 * _widthPoints_ -  mesh width
