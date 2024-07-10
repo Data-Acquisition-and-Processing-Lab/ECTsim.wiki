@@ -1,183 +1,161 @@
 # addNoise
 
-Adds noise to measurements.
+Adds noise to measurements based on the specified signal-to-noise ratio.
 
-**usage:** [model] = addNoise(model, SNRdb);
- 
-* _model_ - structure with a numerical model description
-* _SNRdb_ - signal to noise ratio of measurement
+**Usage:** `[model] = addNoise(model, SNRdb);`
+
+* _model_ - structure with a numerical model description.
+* _SNRdb_ - Signal to Noise Ratio (SNR) of the measurement.
 
 # boundaryVoltageVector
 
-* finds points with boundary conditions;
-* finds points with unknown potential;
-* sets the voltage on electrodes and screen (Dirichlet); generates a linear vector (1D) 
-  of voltage distribution for given electrode number;
-  the matrix B is built using the collumn vectors of boundary voltage;
-  IMPORTANT: the voltage can be reduced slowly at the tips of the electrodes
-  to avoid singular points on the sharp edges using the smotting
-  coefficient;
-* write result to the model struct
+Identifies points with boundary conditions, finds points with unknown potential, sets the voltage on electrodes and screens (Dirichlet), and generates a linear vector (1D) of voltage distribution for a given electrode number. The matrix B is constructed using the column vectors of boundary voltage.
 
-*usage:* [model] = boundaryVoltageVector(model, varargin);
+**Important:** The voltage can be gradually reduced at the tips of the electrodes to avoid singular points at sharp edges using a smoothing coefficient.
 
-* _model_ - structure with a numerical model description
+**Usage:** `[model] = boundaryVoltageVector(model, varargin);`
 
-If _varargin_: 
-
-* _scoeff_ - optional value in the range (0; 0.5> which controls the smoothness
+* _model_ - structure with a numerical model description.
+* _varargin_ (if used):
+  * _scoeff_ - optional value in the range (0, 0.5] which controls the smoothness.
 
 # calculateComponents
 
-Calculates values of measurement components. Function used by calculateMeasurement.
+Calculates values of measurement components, used by the `calculateMeasurement` function.
 
-**usage:** [model] = calculateComponents(model);
-  
-* _model_ - structure with a numerical model description
+**Usage:** `[model] = calculateComponents(model);`
 
-Calculeted values:
-* _model.C_ - capacitance
-* _model.G_ - conductivity
-* _model.Y_ - admitance
+* _model_ - structure with a numerical model description.
+* Calculated values include:
+  * _model.C_ - Capacitance.
+  * _model.G_ - Conductivity.
+  * _model.Y_ - Admittance.
 
 # calculateElectricField
 
-Calculates electric field vectros in the points of nonuniform mesh stored in qt structure. Electric field components [Ex,Ey] stored in 2 matrices qt.Ex and qt.Ey  number of rows equals a number of leafs,  number of columns equals a number of excitations. 
-Varargin is used only by _calculatePotential_ function. For 3D simulation 'mldivide' can take to much memory. If Matlab gives error "out of memory" you can use iterative calculaton by using _mode_ (varargin).
+Calculates electric field vectors at the points of a nonuniform mesh stored in the qt structure. Electric field components [Ex, Ey] are stored in two matrices: qt.Ex and qt.Ey, where the number of rows equals the number of leaves, and the number of columns equals the number of excitations. Varargin is used only by the `calculatePotential` function.
 
-**usage:** [model] = calculateElectricField(model, varargin);
+**Usage:** `[model] = calculateElectricField(model, varargin);`
 
-* _model_     - structure with a numerical model description
-
-If varargin (used by _calculatePotential_):
-* _mode_ - 'mldivide' or 'bicgstab', 'mldivide' is default, 'bicgstab' is iterative and it is sugested for 3D with excesive number of mesh elements
-* _tol_ - is a tolerance value for 'bicgstab' algorithm, 1e-3 is default.
+* _model_ - structure with a numerical model description.
+* _varargin_ (if used by `calculatePotential`):
+  * _mode_ - 'mldivide' (default) or 'bicgstab'; 'bicgstab' is iterative and suggested for 3D simulations with an excessive number of mesh elements.
+  * _tol_ - tolerance value for the 'bicgstab' algorithm, default is 1e-3.
 
 # calculateMeasurement
 
 Calculates values of measurements.
 
-**usage:** [model] = calculateMeasurements(model);
-  
-* _model_ - structure with a numerical model description
+**Usage:** `[model] = calculateMeasurements(model);`
 
-Calculeted values:
-* _model.K_ - complex capacitance
-
-And uses _calculateComponents_ to obtain
-* _model.C_ - capacitance
-* _model.G_ - conductivity
-* _model.Y_ - admitance
+* _model_ - structure with a numerical model description.
+* Calculated values:
+  * _model.K_ - Complex capacitance.
+  * Uses `calculateComponents` to obtain:
+    * _model.C_ - Capacitance.
+    * _model.G_ - Conductivity.
+    * _model.Y_ - Admittance.
 
 # calculatePotential
 
-CCalculates electric field potential in the points of nonuniform mesh stored in qt structure. For 3D simulation 'mldivide' can take to much memory. If Matlab gives error "out of memory" you can use iterative calculation by using 'bicgstab' mode. This function is called by _calculateElectricField_.
+Calculates electric field potential at the points of a nonuniform mesh stored in the qt structure. If a 3D simulation in Matlab results in an "out of memory" error, an iterative calculation can be used by setting the mode to 'bicgstab'.
 
-**usage:** [model] = calculatePotential(model, mode, tol);
+**Usage:** `[model] = calculatePotential(model, mode, tol);`
 
-* _model_     - structure with a numerical model description
-* _mode_ - 'mldivide' or 'bicgstab', 'mldivide' is default, 'bicgstab' is iterative and it is sugested for 3D with excesive number of mesh elements
-* _tol_ - is a tolerance value for 'bicgstab' algorithm, 1e-3 is default.
+* _model_ - structure with a numerical model description.
+* _mode_ - 'mldivide' (default) or 'bicgstab'; 'bicgstab' is iterative and is suggested for 3D simulations with an excessive number of mesh elements.
+* _tol_ - tolerance value for the 'bicgstab' algorithm, default is 1e-3.
 
 # calculateSensitivityMaps
 
-Calculates sensitivity in the points of nonuniform mesh stored in qt structure. Sensitivity is calculated using scalar product with conjugate.
-* sparse vectors S(elem,pair) 
-* number of rows equals a number of leafs, 
-* number of columns equals the number of electrode pairs;
-* calculated sensitivity depends on the size of the pixel;
-* the display requires normalization before interpolation to uniform mesh;
+Calculates sensitivity at the points of a nonuniform mesh stored in the qt structure using a scalar product with the conjugate. Sensitivity is stored in sparse vectors S(elem,pair), where the number of rows equals the number of leaves and the number of columns equals the number of electrode pairs. The calculated sensitivity depends on the size of the pixel and requires normalization before interpolation to a uniform mesh.
 
-**usage:** [model] = calculateSensitivityMaps(model);
+**Usage:** `[model] = calculateSensitivityMaps(model);`
 
-_model_     - structure with a numerical model description
+* _model_ - structure with a numerical model description.
 
 # electrodePairs
 
-calculates two indices of electrode numbers for electrode pairs; (application electrode, sensing electrode)
-position in the vectors coresponds to the order of measurement of mutual capacitance of electrodes.
+Calculates two indices of electrode numbers for electrode pairs (application electrode, sensing electrode). The position in the vectors corresponds to the order of measurement of mutual capacitance of electrodes.
 
-**usage:** [application, receiving] = electrodePairs(elecNum, all);
+**Usage:** `[application, receiving] = electrodePairs(elecNum, all);`
 
-_elecNum_     - number of electrodes in the sensor
-_all_         - 0 - without, 1 with repeting measurements (1-2 and 2-1)
- 
-_application_    - vector with application electrode numbers
-_receiving_      - vector with sensing electrode numbers
+* _elecNum_ - number of electrodes in the sensor.
+* _all_ - 0 for without, 1 with repeating measurements (1-2 and 2-1).
+* _application_ - vector with application electrode numbers.
+* _receiving_ - vector with sensing electrode numbers.
 
 # findBoundaryCondInd
 
-Finds mesh points where: 
-* boundary conditions are set (every point in the model that has a known value of electric potential);
-* potential is switched (e.g. excitation electrodes)
-* potential is unknown and should be calculated
- 
-**usage:** [bcInd, elInd, calcInd] = findBoundaryCondInd(model);
+Finds mesh points where:
+* Boundary conditions are set (every point in the model that has a known value of electric potential).
+* Potential is switched (e.g., excitation electrodes).
+* Potential is unknown and should be calculated.
 
-* _model_     - structure with a numerical model description
-* _returnes_ - three set of point indices
+**Usage:** `[bcInd, elInd, calcInd] = findBoundaryCondInd(model);`
+
+* _model_ - structure with a numerical model description.
+* Returns three sets of point indices.
 
 # findElement
 
-Finds an element of the given name in the cell array and returns its index.  
-If no element of that name exists the function returns 0.
+Finds an element by name within a cell array and returns its index. If no element with the given name exists, the function returns 0.
 
-**usage:** [n] = findElement(name,cellArray);
- 
-* _name_       - a name of the element 
-* _cellArray_  - model.elements or model.Sensor
-* _n_          - an elements index
+**Usage:** `[n] = findElement(name, cellArray);`
+
+* _name_ - The name of the element.
+* _cellArray_ - Could be model.elements or model.sensor.
+* _n_ - The index of the element.
 
 # findIndex
 
-FindIndex finds indices in a mesh.
+Finds indices in a mesh based on the element name.
 
-**usage:** Index = findIndex(model, element_name);
+**Usage:** `index = findIndex(model, element_name);`
 
-* _model_ - structure with a numerical model description 
-* _element_name_  - a name of the element 
+* _model_ - Structure with a numerical model description.
+* _element_name_ - The name of the element.
 
 # getConductivityMap
 
-Create vector of conductivity of the elements in the workspace.
+Creates a vector of conductivity values for the elements in the workspace.
 
-**usage:** [sigmaMap] = getConductivityMap(model);
+**Usage:** `[sigmaMap] = getConductivityMap(model);`
 
-* _model_  - structure with a numerical model description
-* _sigmaMap_ - map of sigma/(2*pi*f*eps0)
+* _model_ - Structure with a numerical model description.
+* _sigmaMap_ - Map of conductivity values normalized by \(2\pi f \epsilon_0\).
 
 # getElementMap
 
-getElementMap generates a pixel map of elements in the model. Pixel values is equal to the unique number of the element.
+Generates a pixel map of elements in the model, where pixel values correspond to the unique number of each element.
 
-**usage:** [epsilon_map, sigma_map] = getElementMap(model);
+**Usage:** `[epsilon_map, sigma_map] = getElementMap(model);`
 
-* _model_ - structure with a numerical model description
-* _epsilon_map_ - 2D matrix with epsilon values in the described model
-* _sigma_map_ - 2D matrix with sigma values in the described model
+* _model_ - Structure with a numerical model description.
+* _epsilon_map_ - 2D matrix containing epsilon values for the model.
+* _sigma_map_ - 2D matrix containing sigma values for the model.
 
 # getPermittivityMap
 
-Create vector of permittivity of the elements in the workspace 
+Creates a vector of permittivity values for the elements in the workspace.
 
-**usage:** [epsMap] = getPermittivityMap(model);
- 
-* _model_  - structure with a numerical model description
-* _epsMap_ - relative epsilon(permittivity) map
+**Usage:** `[epsMap] = getPermittivityMap(model);`
 
-# sensorElectrodePairs 
+* _model_ - Structure with a numerical model description.
+* _epsMap_ - Map of relative permittivity values.
 
-sets number of electrode numbers in the electrode pairs
-sets vector of excitation voltages on excitation and receiving electrodes
+# sensorElectrodePairs
 
-**usage:** [model] = sensorElectrodePairs(model);
+Sets the number of electrode pairs and assigns excitation voltages to both excitation and receiving electrodes.
 
-_model_    - structure with model description (function requires some sensor field to be set befor running: sensor.measurements_all)
+**Usage:** `[model] = sensorElectrodePairs(model);`
+
+* _model_ - Structure with a model description. This function requires some sensor fields to be set before running: sensor.measurements_all.
 
 # setElectrodes
 
-finds elements with the excitation potential and enumerates electrodes;
+Identifies and enumerates electrodes based on their excitation potential within the model.
 
-**usage:** [model] = setElectrodes(model);
+**Usage:** `[model] = setElectrodes(model);`
 
-* _model_ - structure with a numerical model description
+* _model_ - Structure with a numerical model description.
