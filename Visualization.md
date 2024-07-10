@@ -19,10 +19,50 @@ It is function used by _drawMap_ and _drawInvpMap_ to interpret parameter select
 
 Varargin values can be in any order
 * _sets.mode_ - 'mm' or 'px'
-* _sets.part_ - 'real' or 'imag'
-* _sets.electrode_ - this is option for potential, electric field and sensitivity matrix
-* _sets.method_ - 'mpr' or 'surf' or 'slice'
+* _sets.part_ - 'real' or 'imag'. This is for potential, electric field and sensitivity matrix.
+* _sets.electrode_ - number of electrode or pair of electrodes. This is option for potential, electric field and sensitivity matrix.
+* _sets.method_ - 'mpr' or 'surf' or 'slice'. This is for 3D only.
 * _sets.ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented. 
+
+# drawInvpMap
+
+Draws maps of selected parameter.
+
+**usage:** [] = drawInvpMap(model, parameter, varargin);
+
+* _model_ - structure with numerical model
+* _parameter_ - name of parameter that will be presented:
+
+> * 'permittivity' - permittivity distribution in inverse problem matrix
+> * 'conductivity' - conductivity distribution in inverse problem matrix 
+
+Varargin values are interpeted by _drawInterpreter_ and can be given in any order
+* _mode_ - 'mm' or 'px'
+* _method_ - 'mpr' or 'surf' or 'slice'. This is for 3D only.
+* _ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented.
+
+# drawMap
+
+Draws maps of selected parameter.
+
+**usage:** [] = drawMap(model, parameter, varargin);
+
+* _model_ - structure with numerical model
+* _parameter_ - name of parameter that will be presented:
+
+> * 'V' - electric potential distribution
+> * 'Em', 'Ex', 'Ey', 'Ez' - electric field distribution
+> * 'S' - sensitivity matrix
+> * 'pattern' - list of elements in the model
+> * 'permittivity', 'epsilon' - permittivity distribution in full matrix or in quadtree
+> * 'conductivity', 'sigma' - conductivity distribution in full matrix or in quadtree 
+
+Varargin values are interpeted by _drawInterpreter_ and can be given in any order
+* _mode_ - 'mm' or 'px'
+* _part_ - 'real' or 'imag'. This is for potential, electric field and sensitivity matrix.
+* _electrode_ - number of electrode or pair of electrodes. This is option for potential, electric field and sensitivity matrix.
+* _method_ - 'mpr' or 'surf' or 'slice'. This is for 3D only.
+* _ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented.
 
 # drawPatternImage 
 
