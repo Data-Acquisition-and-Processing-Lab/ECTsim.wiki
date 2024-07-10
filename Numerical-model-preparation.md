@@ -1,119 +1,113 @@
 # addElement
 
-addElement adds an element of given name to a numerical model ('Sensor' cell array). The element must exist in the 'Elements' cell array. This means it will be included in the final model and simulation. It prevents from adding element that shares grid points with any other element in the numerical model.
+Adds an element with a given name to a numerical model ('Sensor' cell array). The element must exist in the 'Elements' cell array to be included in the final model and simulation. This function ensures that no element sharing grid points with any other element is added.
 
-**usage:** [model] = addElement(model,'el_name',permittivity,varargin);
+**Usage:** `[model] = addElement(model, 'el_name', permittivity, varargin);`
 
-* _model_ - structure with a numerical model description
-* _elname_ - a name of the element
-* _permittivity_ - relative permittivity value (>=1)
-* _conductivity_ - conductivity value
-* _varargin_ - potential value applied if boundary conditions are set on this element; excitation potential if the potential is switched on the electrode
+* _model_ - Structure with a numerical model description.
+* _el_name_ - Name of the element.
+* _permittivity_ - Relative permittivity value (>=1).
+* _varargin_ - Optional parameters including conductivity and potential values applied if boundary conditions are set on this element; excitation potential if the potential is switched on the electrode.
 
 # combineElements
 
-Function performs an operation (addition, or, substraction ) of two region
+Performs an operation (addition, subtraction, or multiplication) on two regions.
 
-**usage:** [Index]=combineElements(Index, Index2, operations);
+**Usage:** `[Index] = combineElements(Index, Index2, operations);`
 
-* _Index_ - first region indices
-* _Index2_ - second region indices
-* _operations_ - define as sum, difference or product of two regions
-* _returns_: vector of indices operation on 2 region
+* _Index_ - First region indices.
+* _Index2_ - Second region indices.
+* _operations_ - Defined as sum, difference, or product of the two regions.
+* _returns_ - Vector of indices resulting from the operation on two regions.
 
 # defineWorkspace
 
-Function initiate the work on a model. The imput arguments are used to describe the size of the area which the model will be constructed in. Values of width and height should be in mm. Function creates global variables: 
-* cell array _Elements_ that stores all created simple and complex elements; 
-* cell array _Sensor_ that stores elements that make up the final model of the sensor.
-* nargin =2 ->2D
-* nargin =3 ->3D
+Initiates work on a model. Input arguments describe the size of the area in which the model will be constructed. Values for width and height should be provided in mm. This function creates global variables:
+* _Elements_ - A cell array that stores all created simple and complex elements.
+* _Sensor_ - A cell array that stores elements making up the final sensor model.
+* _nargin_ - 2 for 2D, 3 for 3D.
 
-**usage:** [model] = defineWorkspace(width, height, (depth));
+**Usage:** `[model] = defineWorkspace(width, height, depth);`
 
-* _model_ - structure with a numerical model description
-* _width_ -  workspace width
-* _height_ -  workspace height
-* _depth_ -  workspace depth
+* _model_ - Structure with a numerical model description.
+* _width_ - Workspace width.
+* _height_ - Workspace height.
+* _depth_ - Workspace depth (optional for 3D).
 
 # makeTomograph
 
-Is a optional function that prepares whole tomograph body (cylindrical sensor) in a fast way.
+Optionally prepares the entire body of a cylindrical sensor quickly.
 
-**usage:** [model] = makeTomograph(model, radius, height, wallWidth, insulationWidth, numElectrodes, ringPositions, ringRadius, electrodeHeight, electrodeWidthDeg, electrodeThickness, const);
+**Usage:** `[model] = makeTomograph(model, radius, height, wallWidth, insulationWidth, numElectrodes, ringPositions, ringRadius, electrodeHeight, electrodeWidthDeg, electrodeThickness, const);`
 
-* _model_ - structure with numerical model definition (after _defineWorkspace_ and _defineMesh_)
-* _radius_ - inner radius of cylindrical sensor
-* _height_ - height of the cylindrical sensor
-* _wallWidth_ - thickness of cylinder wall
-* _insulationWidth_ - thickness of inner insulation
-* _numElectrodes_ - number of electrodes
-* _ringPositions_ - Z position of the center of electrodes ring
-* _ringRadius_ - radius of electrodes ring
-* _electrodeHeight_ - height of the electodes
-* _electrodeWidthDeg_ - angular width of a single electrode
-* _electrodeThickness_ - thickness of electrodes
-* _const_ - a structure containing a list of electrical permittivities and conductivities of the materials from which the sensor is made
- const.metal_eps, const.metal_sigma, const.pvc_eps, const.pvc_sigma
+* _model_ - Structure with numerical model definition (post-_defineWorkspace_ and _defineMesh_).
+* _radius_ - Inner radius of the cylindrical sensor.
+* _height_ - Height of the cylindrical sensor.
+* _wallWidth_ - Thickness of the cylinder wall.
+* _insulationWidth_ - Thickness of inner insulation.
+* _numElectrodes_ - Number of electrodes.
+* _ringPositions_ - Z-position of the center of electrode rings.
+* _ringRadius_ - Radius of electrode rings.
+* _electrodeHeight_ - Height of the electrodes.
+* _electrodeWidthDeg_ - Angular width of a single electrode.
+* _electrodeThickness_ - Thickness of electrodes.
+* _const_ - A structure containing lists of electrical permittivities and conductivities of the materials used in the sensor construction.
 
-# newComplexElement 
- 
-Creates a new complex element by combining already existing elements. The element is added to the 'Elements' cell array in the numerical model.
+# newComplexElement
 
-**usage:** [model] = newComplexElement(model, name, formula);
+Creates a new complex element by combining existing elements. The new element is added to the 'Elements' cell array in the numerical model.
 
-* _model_     - structure with model description
-* _name_    - a name of an element to be created
-* _formula_ - sum, difference or product of two regions - 'el1+el2', 'el1-el2' or 'el1&el2'
+**Usage:** `[model] = newComplexElement(model, name, formula);`
+
+* _model_ - Structure with model description.
+* _name_ - Name of the element to be created.
+* _formula_ - Operation on elements represented as 'el1+el2', 'el1-el2', or 'el1&el2'.
 
 # newSimpleElement
 
-Function newSimpleElement creates a new solid geometry element. The element is added to the 'Elements' cell array in the Numerical model. Checks whether the name has been used before and chooses the approperiate function for calculating the geometry.
+Creates a new solid geometry element and adds it to the 'Elements' cell array in the numerical model. This function checks whether the name has already been used and selects the appropriate function for calculating the geometry.
 
-**usage:**  [model] = newSimpleElement(model, shape, name, coord, angle, dimensions, (bounding_angle1, bounding_angle2, ring_width));
+**Usage:** `[model] = newSimpleElement(model, shape, name, coord, angle, dimensions, bounding_angle1, bounding_angle2, ring_width);`
 
-**example:** [model] = newSimpleElement(model, 'cylinder', 'test_element1', [0, 0, 0], [0, 45, 15], [50, 50, 50], 0, 270, 25);
+**Example:** `[model] = newSimpleElement(model, 'cylinder', 'test_element1', [0, 0, 0], [0, 45, 15], [50, 50, 50], 0, 270, 25);`
 
-* _model_ - structure with a numerical model description
-* _shape_ - shape string, choice of: 'ellipse', 'rectangle', 'ellipsoid', 'cuboid' and 'cylinder'
-* _name_  - a name of an element to be created
-* _coord_ - coordinates of the centre of the shape. Dimension has to be equal to the dimension of the model
-* _angle_ - rotation of the created element
-* _dimensions_ - dimentions of the object in x, y and for 3d objects z axis
-
-If varargin:
-* _bounding_angle1_   - if ellipse segment, start angle; default 0
-* _bounding_angle2_   - if ellipse segment, end angle; default 360
-* _ring_width_        - if ring, width of the created ring. Default is 0 and creates a solid interior
+* _model_ - Structure with a numerical model description.
+* _shape_ - Shape of the element, options include: 'ellipse', 'rectangle', 'ellipsoid', 'cuboid', and 'cylinder'.
+* _name_ - Name of the new element.
+* _coord_ - Coordinates of the center of the shape, matching the dimensionality of the model.
+* _angle_ - Rotation angle of the element.
+* _dimensions_ - Dimensions of the object along the x, y, and z axes (for 3D objects).
+* _bounding_angle1_ - Start angle for an ellipse segment; default is 0.
+* _bounding_angle2_ - End angle for an ellipse segment; default is 360.
+* _ring_width_ - Width of a created ring; default creates a solid interior.
 
 # prepareMaps
 
-Prepare three maps essential to prepare discretization mesh  
+Prepares three essential maps for discretizing the mesh.
 
-**usage:** [model] = preapreMaps(model);
+**Usage:** `[model] = prepareMaps(model);`
 
-* _model_  - structure with a numerical model description
-
-List of prepared maps:
-* _model.eps_map_ - relative epsilon(permittivity) map
-* _model.sigma_map_ - sigma(conductivity) map
-* _model.patternImage_ - map of elements in the model
+* _model_ - Structure with a numerical model description.
+* List of prepared maps:
+  * _model.eps_map_ - Map of relative permittivity (epsilon).
+  * _model.sigma_map_ - Map of conductivity (sigma).
+  * _model.patternImage_ - Map of elements in the model.
 
 # readFormula
 
-Function extracts names of elements and symbols of operations out of a formula at the input. This function is used by newComplexElement. 
+Extracts names of elements and symbols of operations from an algebraic expression. This function is primarily used by `newComplexElement`.
 
-**usage:** [components,operations] = readFormula(formula);
+**Usage:** `[components, operations] = readFormula(formula);`
 
-* _formula_ - algebraic expression e.g. from newComplexElement
-* _components_ - components in formula name
-* _operations_ - operation in formula character
+* _formula_ - Algebraic expression, e.g., from `newComplexElement`.
+* _components_ - Names of the elements in the formula.
+* _operations_ - Operational symbols used in the formula.
 
 # specifyFOV
 
-Determine the indices of the area of interest inside the sensor. These indices are used later by functions to present data and in _upscaleModel_ during nonlinear reconstruction.
+Determines the indices of the area of interest inside the sensor. These indices are subsequently used by functions to present data and in `upscaleModel` during nonlinear reconstruction.
 
-**usage:** [model] = specifyFOV(model,name);
+**Usage:** `[model] = specifyFOV(model, name);`
 
-* _model_ - structure with numerical model
-* _name_ - name of the element that will be save as FOV
+* _model_ - Structure with a numerical model description.
+* _name_ - Name of the element to be saved as the Field of View (FOV).
