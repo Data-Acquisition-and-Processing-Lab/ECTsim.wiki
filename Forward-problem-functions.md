@@ -40,6 +40,19 @@ Calculeted values:
 * _model.G_ - conductivity
 * _model.Y_ - admitance
 
+# calculateElectricField
+
+Calculates electric field vectros in the points of nonuniform mesh stored in qt structure. Electric field components [Ex,Ey] stored in 2 matrices qt.Ex and qt.Ey  number of rows equals a number of leafs,  number of columns equals a number of excitations. 
+Varargin is used only by _calculatePotential_ function. For 3D simulation 'mldivide' can take to much memory. If Matlab gives error "out of memory" you can use iterative calculaton by using _mode_ (varargin).
+
+**usage:** [model] = calculateElectricField(model, varargin);
+
+* _model_     - structure with a numerical model description
+
+If varargin (used by _calculatePotential_):
+* _mode_ - 'mldivide' or 'bicgstab', 'mldivide' is default, 'bicgstab' is iterative and it is sugested for 3D with excesive number of mesh elements
+* _tol_ - is a tolerance value for 'bicgstab' algorithm, 1e-3 is default.
+
 # calculateMeasurement
 
 Calculates values of measurements.
@@ -55,6 +68,16 @@ And uses _calculateComponents_ to obtain
 * _model.C_ - capacitance
 * _model.G_ - conductivity
 * _model.Y_ - admitance
+
+# calculatePotential
+
+CCalculates electric field potential in the points of nonuniform mesh stored in qt structure. For 3D simulation 'mldivide' can take to much memory. If Matlab gives error "out of memory" you can use iterative calculation by using 'bicgstab' mode. This function is called by _calculateElectricField_.
+
+**usage:** [model] = calculatePotential(model, mode, tol);
+
+* _model_     - structure with a numerical model description
+* _mode_ - 'mldivide' or 'bicgstab', 'mldivide' is default, 'bicgstab' is iterative and it is sugested for 3D with excesive number of mesh elements
+* _tol_ - is a tolerance value for 'bicgstab' algorithm, 1e-3 is default.
 
 # electrodePairs
 
