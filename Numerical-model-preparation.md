@@ -60,3 +60,12 @@ Function extracts names of elements and symbols of operations out of a formula a
 * _formula_ - algebraic expression e.g. from newComplexElement
 * _components_ - components in formula name
 * _operations_ - operation in formula character
+
+# specifyFOV
+
+Determine the indices of the area of interest inside the sensor. These indices are used later by functions to present data and in _upscaleModel_ during nonlinear reconstruction.
+
+**usage:** [model] = specifyFOV(model,name);
+
+* _model_ - structure with numerical model
+* _name_ - name of the element that will be save as FOV
