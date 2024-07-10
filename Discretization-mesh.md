@@ -63,15 +63,28 @@ _fullMat_ - full matrix (uniform) with values
 _QT_ - structure with a numerical model description necessary to create a quadtree
 _varargin_ - nonuniform mesh to be presented in uniform mesh
 
+# qtCut 
+
+Function for single cut in quadtree structure. Used as recurency function by _qtDecom_.
+
+**usage:** [qt] = qtCut(QT, A, S, param, pixMin, pixMax);
+
+* _qt_ - quadtree mesh structure
+* _A_ - full matrix to cut
+* _S_ - temporary matrix that is part of A
+* _param_ - measure of non-uniformity
+* _pixMin_ - min pixel size in a mesh
+* _pixMax_ - max pixel size in a mesh
+
 # qtDecom
 
-Function to create quadtree structure
+Function to create quadtree structure. Used in _meshing_.
 
 **usage:** qt = qtDecom(QT, A, param, pixMin, pixMax);
 
 * _QT_ - structure with a numerical model description necessary to create a quadtree
 * _A_ - a map used for formation a uniform mesh
-* _param_ - measure of non-uniformity, unused now
+* _param_ - measure of non-uniformity
 * _pixMin_ - min pixel size in a mesh
 * _pixMax_ - max pixel size in a mesh
 * _qt_ - quadtree structure with a numerical model description
