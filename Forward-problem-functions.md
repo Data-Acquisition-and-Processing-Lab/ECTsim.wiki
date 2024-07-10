@@ -79,6 +79,19 @@ CCalculates electric field potential in the points of nonuniform mesh stored in 
 * _mode_ - 'mldivide' or 'bicgstab', 'mldivide' is default, 'bicgstab' is iterative and it is sugested for 3D with excesive number of mesh elements
 * _tol_ - is a tolerance value for 'bicgstab' algorithm, 1e-3 is default.
 
+# calculateSensitivityMaps
+
+Calculates sensitivity in the points of nonuniform mesh stored in qt structure. Sensitivity is calculated using scalar product with conjugate.
+* sparse vectors S(elem,pair) 
+* number of rows equals a number of leafs, 
+* number of columns equals the number of electrode pairs;
+* calculated sensitivity depends on the size of the pixel;
+* the display requires normalization before interpolation to uniform mesh;
+
+**usage:** [model] = calculateSensitivityMaps(model);
+
+_model_     - structure with a numerical model description
+
 # electrodePairs
 
 calculates two indices of electrode numbers for electrode pairs; (application electrode, sensing electrode)
