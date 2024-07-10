@@ -36,7 +36,7 @@ Finds pixels (four neighbors in 2D and six in 3D) near a pixel with a given inde
 
 Modifies a pattern image used by the meshing algorithm. Generating a pattern in a specific geometrical element creates a finer mesh in that area. A chessboard pattern is generated in the selected element of the space.
 
-**Usage:** `model = fineMesh(model, element, elementSize, draw);`
+**Usage:** `model = fineMesh(model, element, elementSize);`
 
 * _model_ - structure with a numerical model description
 * _element_ - the name of the element
