@@ -11,6 +11,19 @@ Draws a selected component or module of electric field.
 * _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
 * _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
 
+# drawInterpreter
+
+It is function used by _drawMap_ and _drawInvpMap_ to interpret parameter selected by user.
+
+**usage:** [sets] = drawInterpreter(varargin);
+
+Varargin values can be in any order
+* _sets.mode_ - 'mm' or 'px'
+* _sets.part_ - 'real' or 'imag'
+* _sets.electrode_ - this is option for potential, electric field and sensitivity matrix
+* _sets.method_ - 'mpr' or 'surf' or 'slice'
+* _sets.ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented. 
+
 # drawPatternImage 
 
 Draws pattern image with distribution of objects in the model.
