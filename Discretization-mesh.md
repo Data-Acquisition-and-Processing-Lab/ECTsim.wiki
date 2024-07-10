@@ -89,3 +89,14 @@ Function to create quadtree structure. Used in _meshing_.
 * _pixMax_ - max pixel size in a mesh
 * _qt_ - quadtree structure with a numerical model description
 
+# recNeighSearch
+
+**usage:** [nList] = recNeighSearch(QT, index, pixSize, nList, plane)
+
+Recurrent neighbors searching. Used by _findNeighbors_.
+
+* _QT_ - quadtree structure with a numerical model description
+* _index_ - a pixel's index for which the neighbors are searched
+* _pixSize_ - size of a element
+* _nList_ - structure with latest list of neigbours in plane
+* _plane_ - name of a plane to search 1 - k, 2 - j, 3 - i
