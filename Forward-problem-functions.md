@@ -26,6 +26,22 @@ Adds noise to measurements.
 If _varargin_: 
 
 * _scoeff_ - optional value in the range (0; 0.5> which controls the smoothness
+
+# calculateMeasurement
+
+Calculates values of measurements.
+
+**usage:** [model] = calculateMeasurements(model);
+  
+* _model_ - structure with a numerical model description
+
+Calculeted values:
+* _model.K_ - complex capacitance
+And uses _calculateComponents_ to obtain
+* _model.C_ - capacitance
+* _model.G_ - conductivity
+* _model.Y_ - admitance
+
 # electrodePairs
 
 calculates two indices of electrode numbers for electrode pairs; (application electrode, sensing electrode)
