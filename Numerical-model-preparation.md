@@ -21,6 +21,26 @@ Function performs an operation (addition, or, substraction ) of two region
 * _operations_ - define as sum, difference or product of two regions
 * _returns_: vector of indices operation on 2 region
 
+# makeTomograph
+
+Is a optional function that prepares whole tomograph body (cylindrical sensor) in a fast way.
+
+**usage:** [model] = makeTomograph(model, radius, height, wallWidth, insulationWidth, numElectrodes, ringPositions, ringRadius, electrodeHeight, electrodeWidthDeg, electrodeThickness, const);
+
+* _model_ - structure with numerical model definition (after _defineWorkspace_ and _defineMesh_)
+* _radius_ - inner radius of cylindrical sensor
+* _height_ - height of the cylindrical sensor
+* _wallWidth_ - thickness of cylinder wall
+* _insulationWidth_ - thickness of inner insulation
+* _numElectrodes_ - number of electrodes
+* _ringPositions_ - Z position of the center of electrodes ring
+* _ringRadius_ - radius of electrodes ring
+* _electrodeHeight_ - height of the electodes
+* _electrodeWidthDeg_ - angular width of a single electrode
+* _electrodeThickness_ - thickness of electrodes
+* _const_ - a structure containing a list of electrical permittivities and conductivities of the materials from which the sensor is made
+ const.metal_eps, const.metal_sigma, const.pvc_eps, const.pvc_sigma
+
 # newComplexElement 
  
 Creates a new complex element by combining already existing elements. The element is added to the 'Elements' cell array in the numerical model.
