@@ -100,11 +100,25 @@ Draws sensitivity maps for given electrodes.
 
 # MPR
 
-**usage:** mpr();
+Multiplanar reconstruction is a method for 3D data presentation. The three cross-sections are shown in separate images: xy, xz and yz. You can change the presented image by clicking in the selected location with the left mouse button. The crosshairs indicate the current presented position. By dragging the right mouse button, you can control the 'w' and 'c' parameters of windowing. Method can be used by _drawMap_ and _drawInvpMap_ for 3D data.
+
+**usage:** [] = mpr(data, varargin);
+
+* _data_ - 3D matrix with values to present
+
+If varargin:
+* _mesh_ - is a structure with X, Y and Z (optional) meshgrid list of pixels coordinates.
 
 # oneSliceView
 
-**usage:** oneSliceView();
+Is a type of _sliceView_ that present only one slice. It is a method of 2D data presentation. By dragging the right mouse button, you control the 'w' and 'c' parameters of windowing. Method is used by _drawMap_ and _drawInvpMap_ for 2D data.
+
+**usage:** [] = oneSliceView(data, varargin);
+
+* _data_ - 2D matrix with values to present
+
+If varargin:
+* _mesh_ - is a structure with X and Y meshgrid list of pixels coordinates.
 
 # plotMeasurement 
 Plots mutual measurements of electrodes. Maximally 8 plots.
@@ -136,7 +150,7 @@ Function to 3D data presentation using Phong shading. It is used by _drawInvpMap
 * _patternImage_ - 3D matrix with values of parameter to present.
 
 If varargin:
-* _mesh_ - is a structure with X, Y and Z (optional) meshgrid list of pixels coordinates.
+* _mesh_ - is a structure with X, Y and Z meshgrid list of pixels coordinates.
 
 # shadedSurfaceDisplayPattern
 
@@ -147,4 +161,15 @@ It is specific version of shadedSurfaceDisplay for presentation of model element
 * _patternImage_ - 3D matrix with numbers indicating the numbering of elements in the model.
 
 If varargin:
-* _mesh_ - is a structure with X, Y and Z (optional) meshgrid list of pixels coordinates.
+* _mesh_ - is a structure with X, Y and Z meshgrid list of pixels coordinates.
+
+# sliceView
+
+It is a method of 3D data presentation that uses only one image at a time (a slice across the Z-axis). If you want to view a different cross-section, you can change it by clicking the left mouse button and dragging from left to right or from bottom to top. By dragging the right mouse button, you control the 'w' and 'c' parameters of windowing. Method can used by _drawMap_ and _drawInvpMap_ for 3D data.
+
+**usage:** [] = sliceView(data, varargin);
+
+* _data_ - 3D matrix with values to present
+
+If varargin:
+* _mesh_ - is a structure with X, Y and Z  meshgrid list of pixels coordinates.
