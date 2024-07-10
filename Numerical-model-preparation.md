@@ -86,6 +86,19 @@ If varargin:
 * _bounding_angle2_   - if ellipse segment, end angle; default 360
 * _ring_width_        - if ring, width of the created ring. Default is 0 and creates a solid interior
 
+# prepareMaps
+
+Prepare three maps essential to prepare discretization mesh  
+
+**usage:** [model] = preapreMaps(model);
+
+* _model_  - structure with a numerical model description
+
+List of prepared maps:
+* _model.eps_map_ - relative epsilon(permittivity) map
+* _model.sigma_map_ - sigma(conductivity) map
+* _model.patternImage_ - map of elements in the model
+
 # readFormula
 
 Function extracts names of elements and symbols of operations out of a formula at the input. This function is used by newComplexElement. 
