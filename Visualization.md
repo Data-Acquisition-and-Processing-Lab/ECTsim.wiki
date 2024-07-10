@@ -73,3 +73,25 @@ Plots norms calculeted during reconstruction
 * _model_ -  structure with a numerical model description of inverse problem
 * _name_ - list of names of models - {'LBP', 'PINV'}
 * _part_ - real or imag
+
+# shadedSurfaceDisplay
+
+Function to 3D data presentation using Phong shading. It is used by _drawInvpMap_ and _drawMap_ for permittivity and conductivity distributions.
+
+**usage:** [] = shadedSurfaceDisplay(patternImage, varargin);
+
+* _patternImage_ - 3D matrix with values of parameter to present.
+
+If varargin:
+* _mesh_ - is a structure with X, Y and Z (optional) meshgrid list of pixels coordinates.
+
+# shadedSurfaceDisplayPattern
+
+It is specific version of shadedSurfaceDisplay for presentation of model elements list. It is used by _drawPatternImage_ with method 'surf'.
+
+**usage:** [] = shadedSurfaceDisplayPattern(patternImage, varargin);
+
+* _patternImage_ - 3D matrix with numbers indicating the numbering of elements in the model.
+
+If varargin:
+* _mesh_ - is a structure with X, Y and Z (optional) meshgrid list of pixels coordinates.
