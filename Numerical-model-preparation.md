@@ -21,6 +21,21 @@ Function performs an operation (addition, or, substraction ) of two region
 * _operations_ - define as sum, difference or product of two regions
 * _returns_: vector of indices operation on 2 region
 
+# defineWorkspace
+
+Function initiate the work on a model. The imput arguments are used to describe the size of the area which the model will be constructed in. Values of width and height should be in mm. Function creates global variables: 
+* cell array _Elements_ that stores all created simple and complex elements; 
+* cell array _Sensor_ that stores elements that make up the final model of the sensor.
+* nargin =2 ->2D
+* nargin =3 ->3D
+
+**usage:** [model] = defineWorkspace(width, height, (depth));
+
+* _model_ - structure with a numerical model description
+* _width_ -  workspace width
+* _height_ -  workspace height
+* _depth_ -  workspace depth
+
 # makeTomograph
 
 Is a optional function that prepares whole tomograph body (cylindrical sensor) in a fast way.
