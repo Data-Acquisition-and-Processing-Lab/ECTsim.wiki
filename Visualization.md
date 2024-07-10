@@ -1,175 +1,162 @@
-# drawElectricField 
+# drawElectricField
 
-Draws a selected component or module of electric field.
+Draws a selected component or modulus of the electric field.
 
-**usage:**   [] = drawElectricField(model, mode, part, comp, electrode, (method));
+**Usage:** `[] = drawElectricField(model, mode, part, comp, electrode, method);`
 
-* _model_   - numerical model 
-* _mode_  -  'px', 'mm'
-* _part_  - 'real', 'imag'
-* _comp_    - 'Ex', 'Ey', 'Em' (modulus) 
-* _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
-* _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
+* _model_ - Numerical model structure.
+* _mode_ - Display mode ('px' for pixels, 'mm' for millimeters).
+* _part_ - Part of the field to display ('real', 'imag').
+* _comp_ - Component of the field to display ('Ex', 'Ey', 'Em' for modulus).
+* _electrode_ - 0 to map potential for every electrode, or a specific electrode number to map only that electrode.
+* _method_ (optional) - Method of presentation for 3D ('mpr' or 'slice').
 
 # drawInterpreter
 
-It is function used by _drawMap_ and _drawInvpMap_ to interpret parameter selected by user.
+Interprets parameters selected by the user, used by `drawMap` and `drawInvpMap`.
 
-**usage:** [sets] = drawInterpreter(varargin);
+**Usage:** `[sets] = drawInterpreter(varargin);`
 
-Varargin values can be in any order
-* _sets.mode_ - 'mm' or 'px'
-* _sets.part_ - 'real' or 'imag'. This is for potential, electric field and sensitivity matrix.
-* _sets.electrode_ - number of electrode or pair of electrodes. This is option for potential, electric field and sensitivity matrix.
-* _sets.method_ - 'mpr' or 'surf' or 'slice'. This is for 3D only.
-* _sets.ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented. 
+Varargin values can be in any order:
+* _sets.mode_ - 'mm' or 'px'.
+* _sets.part_ - 'real' or 'imag', applicable to potential, electric field, and sensitivity matrix.
+* _sets.electrode_ - Number of electrode or pair of electrodes.
+* _sets.method_ - 'mpr', 'surf', or 'slice' (only for 3D).
+* _sets.ix_ - Indices of mesh elements to present; 0 indicates the whole matrix will be presented.
 
 # drawInvpMap
 
-Draws maps of selected parameter.
+Draws maps of selected parameters for the inverse problem.
 
-**usage:** [] = drawInvpMap(model, parameter, varargin);
+**Usage:** `[] = drawInvpMap(model, parameter, varargin);`
 
-* _model_ - structure with numerical model
-* _parameter_ - name of parameter that will be presented:
+* _model_ - Structure with numerical model description.
+* _parameter_ - Parameter to be presented:
+  * 'permittivity' - Permittivity distribution.
+  * 'conductivity' - Conductivity distribution.
 
-> * 'permittivity' - permittivity distribution in inverse problem matrix
-> * 'conductivity' - conductivity distribution in inverse problem matrix 
-
-Varargin values are interpeted by _drawInterpreter_ and can be given in any order
-* _mode_ - 'mm' or 'px'
-* _method_ - 'mpr' or 'surf' or 'slice'. This is for 3D only.
-* _ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented.
+Varargin values are interpreted by `drawInterpreter` and can be provided in any order.
 
 # drawMap
 
-Draws maps of selected parameter.
+Draws maps based on selected parameters.
 
-**usage:** [] = drawMap(model, parameter, varargin);
+**Usage:** `[] = drawMap(model, parameter, varargin);`
 
-* _model_ - structure with numerical model
-* _parameter_ - name of parameter that will be presented:
+* _model_ - Structure with numerical model description.
+* _parameter_ - Parameter to be presented:
+  * 'V' - Electric potential distribution.
+  * 'Em', 'Ex', 'Ey', 'Ez' - Electric field distribution components.
+  * 'S' - Sensitivity matrix.
+  * 'pattern' - List of elements in the model.
+  * 'permittivity', 'epsilon' - Permittivity distribution.
+  * 'conductivity', 'sigma' - Conductivity distribution.
 
-> * 'V' - electric potential distribution
-> * 'Em', 'Ex', 'Ey', 'Ez' - electric field distribution
-> * 'S' - sensitivity matrix
-> * 'pattern' - list of elements in the model
-> * 'permittivity', 'epsilon' - permittivity distribution in full matrix or in quadtree
-> * 'conductivity', 'sigma' - conductivity distribution in full matrix or in quadtree 
+Varargin values are interpreted by `drawInterpreter` and can be provided in any order.
 
-Varargin values are interpeted by _drawInterpreter_ and can be given in any order
-* _mode_ - 'mm' or 'px'
-* _part_ - 'real' or 'imag'. This is for potential, electric field and sensitivity matrix.
-* _electrode_ - number of electrode or pair of electrodes. This is option for potential, electric field and sensitivity matrix.
-* _method_ - 'mpr' or 'surf' or 'slice'. This is for 3D only.
-* _ix_ - indices of mesh elements that are in area to present, if 0 then whole matrix will be presented.
+# drawPatternImage
 
-# drawPatternImage 
+Draws a pattern image representing the distribution of objects in the model.
 
-Draws pattern image with distribution of objects in the model.
+**Usage:** `[] = drawPatternImage(model, mode, method);`
 
-**usage:**   [] = drawPatternImage(model, mode, (method));
+* _model_ - Numerical model structure.
+* _mode_ - 'px' for pixels, 'mm' for millimeters.
+* _method_ (optional) - Presentation method for 3D ('surf', 'mpr', or 'slice').
 
-* _model_   - numerical model 
-* _mode_  -  'px', 'mm'
-* _(method)_ - for 3D it is optional to choose method of presentation - 'surf', 'mpr' or 'slice';
-
-# drawPotential 
+# drawPotential
 
 Draws potential maps for selected excitations.
 
-**usage:**   [] = drawPotential(model, mode, part, electrode, (method));
+**Usage:** `[] = drawPotential(model, mode, part, electrode, method);`
 
-* _model_   - numerical model 
-* _mode_  -  'px', 'mm'
-* _part_  - 'real', 'imag'
-* _electrode_    -  0 potential maps for every electrode, >0 only selected electrode
-* _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
+* _model_ - Numerical model structure.
+* _mode_ - 'px' for pixels, 'mm' for millimeters.
+* _part_ - 'real' or 'imag'.
+* _electrode_ - 0 for potential maps of every electrode, >0 for only the selected electrode.
+* _method_ (optional) - Presentation method for 3D ('mpr' or 'slice').
 
-# drawSensitivityMap 
+# drawSensitivityMap
 
-Draws sensitivity maps for given electrodes.
+Draws sensitivity maps for specified electrodes.
 
-**usage:**   [] = drawSensitivityMap(model, mode, part, draw, (method));
+**Usage:** `[] = drawSensitivityMap(model, mode, part, draw, method);`
 
-* _model_   - numerical model 
-* _mode_  -  'px', 'mm'
-* _part_  - 'real', 'imag'
-* _draw_    -  application electrode number (combinations with this electrode are selected) or [e1 e2] pair of electrodes - [2 13]
-* _(method)_ - for 3D it is optional to choose method of presentation - 'mpr' or 'slice';
+* _model_ - Numerical model structure.
+* _mode_ - 'px' for pixels, 'mm' for millimeters.
+* _part_ - 'real' or 'imag'.
+* _draw_ - Application electrode number or a pair of electrodes [e1, e2], e.g., [2, 13].
+* _method_ (optional) - Presentation method for 3D ('mpr' or 'slice').
 
 # MPR
 
-Multiplanar reconstruction is a method for 3D data presentation. The three cross-sections are shown in separate images: xy, xz and yz. You can change the presented image by clicking in the selected location with the left mouse button. The crosshairs indicate the current presented position. By dragging the right mouse button, you can control the 'w' and 'c' parameters of windowing. Method can be used by _drawMap_ and _drawInvpMap_ for 3D data.
+Multiplanar reconstruction (MPR) is a method for 3D data presentation that displays three cross-sections (xy, xz, yz) in separate images. Users can change the displayed image by clicking in the desired location with the left mouse button, where crosshairs indicate the current position. Dragging the right mouse button adjusts the 'w' and 'c' parameters of windowing. This method can be used by `drawMap` and `drawInvpMap` for 3D data.
 
-**usage:** [] = mpr(data, varargin);
+**Usage:** `[] = mpr(data, varargin);`
 
-* _data_ - 3D matrix with values to present
-
-If varargin:
-* _mesh_ - is a structure with X, Y and Z (optional) meshgrid list of pixels coordinates.
+* _data_ - 3D matrix with values to be presented.
+* If _varargin_:
+  * _mesh_ - Structure with X, Y, and optionally Z meshgrid lists of pixel coordinates.
 
 # oneSliceView
 
-Is a type of _sliceView_ that present only one slice. It is a method of 2D data presentation. By dragging the right mouse button, you control the 'w' and 'c' parameters of windowing. Method is used by _drawMap_ and _drawInvpMap_ for 2D data.
+This function presents a single slice from a dataset, primarily used for 2D data presentation. Dragging the right mouse button adjusts the 'w' and 'c' parameters of windowing. This method is used by `drawMap` and `drawInvpMap` for 2D data.
 
-**usage:** [] = oneSliceView(data, varargin);
+**Usage:** `[] = oneSliceView(data, varargin);`
 
-* _data_ - 2D matrix with values to present
+* _data_ - 2D matrix with values to be presented.
+* If _varargin_:
+  * _mesh_ - Structure with X and Y meshgrid lists of pixel coordinates.
 
-If varargin:
-* _mesh_ - is a structure with X and Y meshgrid list of pixels coordinates.
+# plotMeasurement
 
-# plotMeasurement 
-Plots mutual measurements of electrodes. Maximally 8 plots.
- 
-**usage:** [] = plotMeasurements(mode, part, index, modelList, (nameList));
+Plots mutual measurements of electrodes, with a maximum of 8 plots at a time.
 
-* _mode_  - 'linear', 'log'
-* _part_  - 'C', 'G'
-* _index_ - range of dispalyed pairs of electrodes - [1:31]
-* _modelList_ - list of models - {modelMin; modelMax}
-* _nameList_ - list of names for capacitances vectors used in legend - {'min';'max'} if no name list then default names are used model1, model2 ...
+**Usage:** `[] = plotMeasurements(mode, part, index, modelList, nameList);`
 
-# plotNorm 
-Plots norms calculeted during reconstruction
+* _mode_ - Display mode ('linear', 'log').
+* _part_ - Type of measurement ('C' for capacitance, 'G' for conductance).
+* _index_ - Range of displayed pairs of electrodes (e.g., [1:31]).
+* _modelList_ - List of models (e.g., `{modelMin, modelMax}`).
+* _nameList_ (optional) - Names for capacitance vectors used in legends (e.g., `{'min', 'max'}`); defaults to model1, model2, etc., if not provided.
 
-**usage:** [] = plotNorm(parameter, model, name, (part));
+# plotNorm
 
-* _parameter_ - Name of norm to plot - 'residue' or 'error'
-* _model_ -  structure with a numerical model description of inverse problem
-* _name_ - list of names of models - {'LBP', 'PINV'}
-* _part_ - real or imag
+Plots norms calculated during the reconstruction process.
+
+**Usage:** `[] = plotNorm(parameter, model, name, part);`
+
+* _parameter_ - Norm to plot ('residue' or 'error').
+* _model_ - Structure with a numerical model description of the inverse problem.
+* _name_ - List of model names (e.g., `{'LBP', 'PINV'}`).
+* _part_ (optional) - Specifies whether to plot the real or imaginary part of the norm.
 
 # shadedSurfaceDisplay
 
-Function to 3D data presentation using Phong shading. It is used by _drawInvpMap_ and _drawMap_ for permittivity and conductivity distributions.
+Presents 3D data using Phong shading, primarily used for displaying permittivity and conductivity distributions by `drawInvpMap` and `drawMap`.
 
-**usage:** [] = shadedSurfaceDisplay(patternImage, varargin);
+**Usage:** `[] = shadedSurfaceDisplay(patternImage, varargin);`
 
-* _patternImage_ - 3D matrix with values of parameter to present.
-
-If varargin:
-* _mesh_ - is a structure with X, Y and Z meshgrid list of pixels coordinates.
+* _patternImage_ - 3D matrix with parameter values to be presented.
+* If _varargin_:
+  * _mesh_ - Structure with X, Y, and Z meshgrid lists of pixel coordinates.
 
 # shadedSurfaceDisplayPattern
 
-It is specific version of shadedSurfaceDisplay for presentation of model elements list. It is used by _drawPatternImage_ with method 'surf'.
+A specific version of `shadedSurfaceDisplay` used for presenting lists of model elements, typically used by `drawPatternImage` with the 'surf' method.
 
-**usage:** [] = shadedSurfaceDisplayPattern(patternImage, varargin);
+**Usage:** `[] = shadedSurfaceDisplayPattern(patternImage, varargin);`
 
 * _patternImage_ - 3D matrix with numbers indicating the numbering of elements in the model.
-
-If varargin:
-* _mesh_ - is a structure with X, Y and Z meshgrid list of pixels coordinates.
+* If _varargin_:
+  * _mesh_ - Structure with X, Y, and Z meshgrid lists of pixel coordinates.
 
 # sliceView
 
-It is a method of 3D data presentation that uses only one image at a time (a slice across the Z-axis). If you want to view a different cross-section, you can change it by clicking the left mouse button and dragging from left to right or from bottom to top. By dragging the right mouse button, you control the 'w' and 'c' parameters of windowing. Method can used by _drawMap_ and _drawInvpMap_ for 3D data.
+Presents a single image slice from 3D data (a slice across the Z-axis). Users can view different cross-sections by clicking and dragging the left mouse button from left to right or bottom to top. Dragging the right mouse button adjusts the 'w' and 'c' parameters of windowing. This method is used by `drawMap` and `drawInvpMap` for 3D data.
 
-**usage:** [] = sliceView(data, varargin);
+**Usage:** `[] = sliceView(data, varargin);`
 
-* _data_ - 3D matrix with values to present
-
-If varargin:
-* _mesh_ - is a structure with X, Y and Z  meshgrid list of pixels coordinates.
+* _data_ - 3D matrix with values to be presented.
+* If _varargin_:
+  * _mesh_ - Structure with X, Y, and Z meshgrid lists of pixel coordinates.
