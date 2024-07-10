@@ -139,6 +139,15 @@ Modifies a pattern image used by the meshing algorithm. Generation of a pattern 
 * _element_ - a name of the element
 * _elementSize_ - determines the mesh size
 
+# getConductivityMap
+
+Create vector of conductivity of the elements in the workspace.
+
+**usage:** [sigmaMap] = getConductivityMap(model);
+
+* _model_  - structure with a numerical model description
+* _sigmaMap_ - map of sigma/(2*pi*f*eps0)
+
 # getElementMap
 
 getElementMap generates a pixel map of elements in the model. Pixel values is equal to the unique number of the element.
@@ -148,6 +157,15 @@ getElementMap generates a pixel map of elements in the model. Pixel values is eq
 * _model_ - structure with a numerical model description
 * _epsilon_map_ - 2D matrix with epsilon values in the described model
 * _sigma_map_ - 2D matrix with sigma values in the described model
+
+# getPermittivityMap
+
+Create vector of permittivity of the elements in the workspace 
+
+**usage:** [epsMap] = getPermittivityMap(model);
+ 
+* _model_  - structure with a numerical model description
+* _epsMap_ - relative epsilon(permittivity) map
 
 # meshing
 
