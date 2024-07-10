@@ -1,0 +1,62 @@
+# addElement
+
+addElement adds an element of given name to a numerical model ('Sensor' cell array). The element must exist in the 'Elements' cell array. This means it will be included in the final model and simulation. It prevents from adding element that shares grid points with any other element in the numerical model.
+
+**usage:** [model] = addElement(model,'el_name',permittivity,varargin);
+
+* _model_ - structure with a numerical model description
+* _elname_ - a name of the element
+* _permittivity_ - relative permittivity value (>=1)
+* _conductivity_ - conductivity value
+* _varargin_ - potential value applied if boundary conditions are set on this element; excitation potential if the potential is switched on the electrode
+
+# combineElements
+
+Function performs an operation (addition, or, substraction ) of two region
+
+**usage:** [Index]=combineElements(Index, Index2, operations);
+
+* _Index_ - first region indices
+* _Index2_ - second region indices
+* _operations_ - define as sum, difference or product of two regions
+* _returns_: vector of indices operation on 2 region
+
+# newComplexElement 
+ 
+Creates a new complex element by combining already existing elements. The element is added to the 'Elements' cell array in the numerical model.
+
+**usage:** [model] = newComplexElement(model, name, formula);
+
+* _model_     - structure with model description
+* _name_    - a name of an element to be created
+* _formula_ - sum, difference or product of two regions - 'el1+el2', 'el1-el2' or 'el1&el2'
+
+# newSimpleElement
+
+Function newSimpleElement creates a new solid geometry element. The element is added to the 'Elements' cell array in the Numerical model. Checks whether the name has been used before and chooses the approperiate function for calculating the geometry.
+
+**usage:**  [model] = newSimpleElement(model, shape, name, coord, angle, dimensions, (bounding_angle1, bounding_angle2, ring_width));
+
+**example:** [model] = newSimpleElement(model, 'cylinder', 'test_element1', [0, 0, 0], [0, 45, 15], [50, 50, 50], 0, 270, 25);
+
+* _model_ - structure with a numerical model description
+* _shape_ - shape string, choice of: 'ellipse', 'rectangle', 'ellipsoid', 'cuboid' and 'cylinder'
+* _name_  - a name of an element to be created
+* _coord_ - coordinates of the centre of the shape. Dimension has to be equal to the dimension of the model
+* _angle_ - rotation of the created element
+* _dimensions_ - dimentions of the object in x, y and for 3d objects z axis
+
+If varargin:
+* _bounding_angle1_   - if ellipse segment, start angle; default 0
+* _bounding_angle2_   - if ellipse segment, end angle; default 360
+* _ring_width_        - if ring, width of the created ring. Default is 0 and creates a solid interior
+
+# readFormula
+
+Function extracts names of elements and symbols of operations out of a formula at the input. This function is used by newComplexElement. 
+
+**usage:** [components,operations] = readFormula(formula);
+
+* _formula_ - algebraic expression e.g. from newComplexElement
+* _components_ - components in formula name
+* _operations_ - operation in formula character
